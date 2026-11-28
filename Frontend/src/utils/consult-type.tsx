@@ -223,6 +223,7 @@ export interface PhysicalOffice {
   distance_meters: number;
   status: string;
   source_ids: string[];
+  phone?: string;
 }
 
 export interface MapLayer {

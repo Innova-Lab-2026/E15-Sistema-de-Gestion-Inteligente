@@ -10,9 +10,8 @@ export default function MapLocation({
     <MapContainer
       center={position}
       zoom={16}
-      className="m-auto font-sans z-10"
-      scrollWheelZoom={false}
-      style={{ height: "250px", width: "250px" }}
+      className="m-auto font-sans z-10 h-full w-full"
+      scrollWheelZoom={true}
     >
       <TileLayer
         attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
