@@ -1,5 +1,3 @@
-import { resultsData } from "./resultsData";
-
 import type { ConsultResponse } from "@/utils/consult-type";
 import type { LatLngExpression } from "leaflet";
 import Summary from "./Summary";
@@ -17,15 +15,15 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
   ];
 
   return (
-    <main className="flex flex-col justify-start text-left bg-background-white-2 h-full mx-auto w-full gap-12 px-15 py-8 max-md:px-8">
-      <h1 className="text-3xl font-semibold text-primary-gray">
+    <main className="flex flex-col justify-start text-left bg-background-white-2 h-full mx-auto w-full max-w-6xl gap-8 sm:gap-10 px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
+      <h1 className="text-2xl sm:text-3xl md:text-4xl font-semibold text-primary-gray wrap-break-word leading-tight">
         Abrir {consult.interpretation.activity.raw_text} en{" "}
         {consult.location.normalized_address}
       </h1>
 
-      <div className="grid grid-cols-[2fr_1fr] max-sm:grid-cols-1 gap-10 w-full">
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 sm:gap-8 lg:gap-10 w-full items-start">
         {/* Columna izquierda */}
-        <div className="flex flex-col gap-8 order-2 sm:order-1">
+        <div className="flex flex-col gap-6 sm:gap-8 w-full min-w-0 order-2 lg:order-1">
           {/* Resumen */}
           <Summary
             activity={consult.interpretation.activity.raw_text}
@@ -34,23 +32,23 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
               description: consult.summary,
               title: consult.interpretation.activity.display_name,
             }}
-            steps={consult.steps.length}
-            procedures={consult.sources.length}
-            documents={consult.sources.length}
+            steps={consult.steps.length || 0}
+            procedures={consult.documents.slice(0, 3).length || 0}
+            documents={consult.documents.length || 0}
           />
 
           {/* Pasos */}
           <Roadmap stepsConsult={consult.steps} />
 
           {/* Tramites */}
-          <Procedures procedures={resultsData.procedures} />
+          <Procedures procedures={consult.documents} />
         </div>
 
         {/* Columna derecha - Mapa */}
-  <Location
-    position={position}
-    address={consult.location.normalized_address}
-  />
+        <Location
+          position={position}
+          address={consult.location.normalized_address}
+        />
       </div>
 
       {/* Requisitos */}
@@ -61,10 +59,10 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
 
       <div className="-mx-15 -mb-8 max-md:-mx-8">
         <div className="w-full h-0.75 bg-primary-yellow"/>
-      {/* Atencion al cliente */}
-      <Attention
-        physicalOffices={consult.physical_offices ?? []}
-      />
+        {/* Atencion al cliente */}
+        <Attention
+          physicalOffices={consult.physical_offices ?? []}
+        />
       </div>
       
     </main>

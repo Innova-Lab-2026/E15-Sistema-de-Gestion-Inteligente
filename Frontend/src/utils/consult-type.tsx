@@ -5,13 +5,14 @@ export interface ConsultResponse {
   location: Location;
   summary: string;
   requirements: Requirement[];
-  documents: Document[];
+  documents: Procedure[];
   steps: Step[];
   territorial_information: TerritorialInformation[];
   online_procedures: OnlineProcedure[];
   physical_offices: PhysicalOffice[];
   map_layers: MapLayer[];
   sources: Source[];
+  zoning: Zoning;
   data_status: DataStatus;
   message: string;
 }
@@ -167,10 +168,10 @@ export interface Requirement {
   description: string;
   status: string;
   source_ids: string[];
-  documents: Document[];
+  documents: Procedure[];
 }
 
-export interface Document {
+export interface Procedure {
   name: string;
   details: string;
   url_fuente: string;
@@ -250,4 +251,21 @@ export interface DataStatus {
   overall: string;
   missing: string[];
   warnings: string[];
+}
+
+export interface Zoning {
+  status: string;
+  latitude: number;
+  longitude: number;
+  mixtura: number;
+  usos: number[];
+  epok_category_id: number;
+  epok_rubro_id: number;
+  rubro_allowed: boolean;
+  allowed_rubro_ids_sample: number[];
+  message: string;
+  provider_id: string;
+  provider_name: string;
+  retrieved_at: string;
+  source_ids: string[];
 }
