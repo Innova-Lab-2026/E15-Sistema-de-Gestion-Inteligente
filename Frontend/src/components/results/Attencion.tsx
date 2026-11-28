@@ -11,22 +11,19 @@ export default function Attention({ physicalOffices }: Props) {
   const phone = "011 4860-5200";
 
   return (
-    <section className="space-y-3 bg-background-gray px-15 py-6 max-md:px-8">
+    <section className="space-y-3  bg-background-gray px-4 py-6 max-md:px-8">
       <h3 className="text-lg font-semibold text-primary-gray">
         Atención presencial
       </h3>
 
       {physicalOffices.map((office) => (
         <div key={office.id} className="flex items-start gap-3 text-sm">
-
           <div className="p-2 rounded-lg bg-semantic-blue/10 text-semantic-blue">
             <Building2 className="w-5 h-5" />
           </div>
 
           <div className="min-w-0 space-y-1">
-            <p className="font-semibold text-primary-gray">
-              {office.name}
-            </p>
+            <p className="font-semibold text-primary-gray">{office.name}</p>
 
             <p className="flex items-center gap-1.5 text-xs text-primary-gray-2">
               <MapPin size={13} />

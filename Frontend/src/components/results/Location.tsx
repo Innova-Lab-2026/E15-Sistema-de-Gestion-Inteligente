@@ -1,22 +1,19 @@
-import { useState } from "react";
-import { type LatLngExpression } from "leaflet";
 import MapLocation from "@/components/ui/MapLocation";
-import Alert from "../ui/Alert";
+import { type LatLngExpression } from "leaflet";
+import { useState } from "react";
+import ContextZone from "./ContextZone";
 
 interface Props {
   position: LatLngExpression;
   address: string;
+  isAllowed: boolean;
 }
 
-export default function Location({
-  position,
-  address,
-}: Props) {
+export default function Location({ position, address, isAllowed }: Props) {
   const [showMap, setShowMap] = useState(false);
 
   return (
     <article className="flex flex-col p-6 h-fit w-full gap-4 bg-background-gray rounded-xl border border-secundary-gray shadow-[0_4px_4px_0px_rgba(0,0,0,0.25)] order-1 sm:order-2">
-
       {/* Ubicación */}
       <div className="flex flex-col gap-4 w-full h-full bg-background-white border-2 border-background-gray-2 p-4 rounded-xl">
         <div>
@@ -24,9 +21,7 @@ export default function Location({
             Ubicación
           </h2>
 
-          <p className="text-primary-gray text-sm">
-            {address}
-          </p>
+          <p className="text-primary-gray text-sm">{address}</p>
         </div>
 
         <div className="h-[250px] w-[250px] mx-auto">
@@ -65,7 +60,7 @@ export default function Location({
 
               <button
                 onClick={() => setShowMap(false)}
-                className="shrink-0 flex items-center justify-center px-3 sm:px-4 py-2 text-primary-gray border rounded-lg font-semibold text-sm hover:bg-background-gray-2 bg-primary-yellow active:scale-[0.98] transition-all border-primary-blue"
+                className="shrink-0 cursor-pointer  flex items-center justify-center px-3 sm:px-4 py-2 text-primary-gray border rounded-lg font-semibold text-sm hover:bg-background-gray-2 bg-primary-yellow active:scale-[0.98] transition-all border-primary-blue"
               >
                 ✕ <span className="hidden sm:inline ml-2">Cerrar</span>
               </button>
@@ -73,38 +68,17 @@ export default function Location({
 
             {/* Mapa ampliado */}
             <div className="flex-1 min-h-0 w-full overflow-hidden rounded-xl border border-primary-blue bg-white shadow-sm">
-              <MapLocation
-                position={position}
-              />
+              <MapLocation position={position} />
             </div>
 
             <p className="text-xs text-secundary-gray text-center">
-              Podés acercar o alejar el mapa utilizando la rueda del mouse o los controles de zoom.
+              Podés acercar o alejar el mapa utilizando la rueda del mouse o los
+              controles de zoom.
             </p>
           </div>
         </div>
       )}
-
-      {/* Contexto de la zona */}
-      <h3 className="text-base font-semibold text-primary-gray">
-        Contexto de la zona
-      </h3>
-
-      <div className="flex flex-col gap-4">
-        <Alert
-          title="Alta densidad peatonal"
-          layout="block"
-          message="Zona de alto tráfico ideal para cafeterías"
-          type="info"
-        />
-
-        <Alert
-          title="Area de protección histórica"
-          layout="block"
-          message="La marquesina del local requiere aprobación (APH)."
-          type="warning"
-        />
-      </div>
+      <ContextZone isAllowed={isAllowed} />
     </article>
   );
 }

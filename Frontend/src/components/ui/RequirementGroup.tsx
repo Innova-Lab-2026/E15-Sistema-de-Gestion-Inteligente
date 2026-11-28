@@ -17,7 +17,7 @@ export default function RequirementGroup({
         {items.map((item, index) => (
           <li key={index} className="flex gap-4  text-sm text-primary-gray-2">
             <span className="h-1.5 w-1.5 mt-3 shrink-0 rounded-full bg-primary-gray" />
-            {item.details}
+            <p className="text-sm max-md:text-xs">{item.details}</p>
           </li>
         ))}
       </ul>
