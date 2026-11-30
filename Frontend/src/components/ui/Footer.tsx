@@ -3,22 +3,21 @@ import { Users } from "lucide-react";
 export default function Footer() {
   return (
     <footer className="w-full bg-primary-blue text-white px-4 sm:px-8 py-6">
-      <div className="max-w-5xl mx-auto space-y-5">
-        <div className="grid grid-cols-1 sm:grid-cols-[0.8fr_1.5fr] sm:grid-cols-2 gap-6 sm:gap-10">
+      <div className="flex flex-col gap-5 max-w-5xl mx-auto">
+        <div className="grid grid-cols-1 sm:grid-cols-[0.8fr_1.5fr] gap-6 sm:gap-10">
           {/* Identidad del proyecto */}
-          <div className="space-y-2">
+          <div className="flex flex-col gap-2">
             <h2 className="font-semibold text-base sm:text-lg tracking-tight">
               Gestión Inteligente
             </h2>
 
             <p className="text-sm text-gray-200/80 leading-relaxed">
-              Una plataforma para facilitar el acceso a información y orientar a
-              los ciudadanos en sus trámites y consultas.
+              Una plataforma para facilitar el acceso a información y orientar a los ciudadanos en sus trámites y consultas.
             </p>
           </div>
 
           {/* Integrantes */}
-          <div className="space-y-3 sm:border-l sm:border-white/20 sm:pl-8">
+          <div className="flex flex-col gap-3 sm:border-l sm:border-white/20 sm:pl-8">
             <div className="flex items-center gap-2">
               <Users className="w-4 h-4 text-primary-yellow" />
               <h3 className="text-sm font-semibold">Integrantes</h3>

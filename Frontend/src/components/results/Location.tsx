@@ -13,7 +13,7 @@ export default function Location({ position, address, isAllowed }: Props) {
   const [showMap, setShowMap] = useState(false);
 
   return (
-    <article className="flex flex-col p-6 h-fit w-full gap-4 bg-background-gray rounded-xl border border-secundary-gray shadow-[0_4px_4px_0px_rgba(0,0,0,0.25)] order-1 sm:order-2">
+    <article className="flex flex-col gap-4 p-6 h-fit w-full bg-background-gray rounded-xl border border-secundary-gray shadow-[0_4px_4px_0px_rgba(0,0,0,0.25)]">
       {/* Ubicación */}
       <div className="flex flex-col gap-4 w-full h-full bg-background-white border-2 border-background-gray-2 p-4 rounded-xl">
         <div>
@@ -24,7 +24,7 @@ export default function Location({ position, address, isAllowed }: Props) {
           <p className="text-primary-gray text-sm">{address}</p>
         </div>
 
-        <div className="h-[250px] w-[250px] mx-auto">
+        <div className="w-full max-w-[350px] h-[250px] mx-auto">
           <MapLocation position={position} />
         </div>
 
@@ -72,8 +72,7 @@ export default function Location({ position, address, isAllowed }: Props) {
             </div>
 
             <p className="text-xs text-secundary-gray text-center">
-              Podés acercar o alejar el mapa utilizando la rueda del mouse o los
-              controles de zoom.
+              Podés acercar o alejar el mapa utilizando la rueda del mouse o los controles de zoom.
             </p>
           </div>
         </div>

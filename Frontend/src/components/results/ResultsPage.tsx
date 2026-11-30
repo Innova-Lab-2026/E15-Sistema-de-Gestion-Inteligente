@@ -1,6 +1,6 @@
 import type { ConsultResponse } from "@/utils/consult-type";
 import type { LatLngExpression } from "leaflet";
-import Attention from "./Attencion";
+import Attention from "./Attention";
 import Location from "./Location";
 import Procedures from "./Procedures";
 import Requirements from "./Requirements";
@@ -22,9 +22,9 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
           {consult.location.normalized_address}
         </h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-6 sm:gap-8 lg:gap-10 w-full items-start">
+        <div className="grid grid-cols-1 md:grid-cols-[2fr_1fr] gap-6 sm:gap-8 lg:gap-10 w-full items-start">
           {/* Columna izquierda */}
-          <div className="flex flex-col gap-6 sm:gap-8 w-full min-w-0 order-2 lg:order-1">
+          <div className="flex flex-col gap-6 sm:gap-8 w-full min-w-0 order-2 md:order-1">
             {/* Resumen */}
             <Summary
               activity={consult.interpretation.activity.raw_text}
@@ -46,11 +46,13 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
           </div>
 
           {/* Columna derecha - Mapa */}
-          <Location
-            position={position}
-            address={consult.location.normalized_address}
-            isAllowed={consult.zoning.rubro_allowed}
-          />
+          <div className="order-1 md:order-2">
+            <Location
+              position={position}
+              address={consult.location.normalized_address}
+              isAllowed={consult.zoning.rubro_allowed}
+            />
+          </div>
         </div>
 
         {/* Requisitos */}
@@ -60,10 +62,14 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
         <Sources />
       </main>
 
+      {/* Separador */}
       <div className="w-full h-0.75 bg-primary-yellow" />
-      <div className="max-w-5xl mx-auto">
-        {/* Atencion al cliente */}
-        <Attention physicalOffices={consult.physical_offices ?? []} />
+      
+      {/* Atencion al cliente */}
+      <div className="w-full bg-background-gray-2">
+        <div className="mx-auto max-w-6xl gap-8 sm:gap-10 px-4 sm:px-8 lg:px-12 py-6 sm:py-8">
+          <Attention physicalOffices={consult.physical_offices ?? []} />
+        </div>
       </div>
     </>
   );

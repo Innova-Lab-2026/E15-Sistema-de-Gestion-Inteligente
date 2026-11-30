@@ -11,7 +11,7 @@ export default function Attention({ physicalOffices }: Props) {
   const phone = "011 4860-5200";
 
   return (
-    <section className="space-y-3  bg-background-gray px-4 py-6 max-md:px-8">
+    <section className="flex flex-col gap-3">
       <h3 className="text-lg font-semibold text-primary-gray">
         Atención presencial
       </h3>
@@ -22,14 +22,21 @@ export default function Attention({ physicalOffices }: Props) {
             <Building2 className="w-5 h-5" />
           </div>
 
-          <div className="min-w-0 space-y-1">
-            <p className="font-semibold text-primary-gray">{office.name}</p>
+          <div className="flex flex-col gap-2 min-w-0">
+            <p className="font-semibold text-primary-gray pb-1">{office.name}</p>
 
-            <p className="flex items-center gap-1.5 text-xs text-primary-gray-2">
-              <MapPin size={13} />
-              {office.address}
-            </p>
+            <div className="grid grid-cols-[13px_minmax(0,1fr)] items-start gap-1.5 text-xs text-primary-gray-2">
+              <MapPin size={13} className="mt-0.5" />
 
+              <p className="flex flex-wrap items-center gap-2 min-w-0">
+                <span>{office.address}</span>
+
+                <span className="shrink-0 text-xs font-medium px-3 py-1 -my-1 rounded-full bg-semantic-blue/10 text-semantic-blue whitespace-nowrap">
+                  {(office.distance_meters / 1000).toFixed(1)} km
+                </span>
+              </p>
+            </div>
+            
             <p className="flex items-center gap-1.5 text-xs text-primary-gray-2">
               <Clock size={13} />
               {office.opening_hours}
