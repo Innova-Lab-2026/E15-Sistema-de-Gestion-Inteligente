@@ -9,7 +9,7 @@ export default function ProcedureCard({
 }) {
   return (
     <article className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-4 sm:p-6 w-full bg-background-gray rounded-xl border border-secundary-gray shadow-[0_4px_4px_0px_rgba(0,0,0,0.25)]">
-      <div className="flex flex-col gap-1.5 sm:gap-2">
+      <div className="min-w-0 flex flex-col gap-1.5 sm:gap-2">
         <h3 className="text-sm sm:text-base font-semibold text-primary-gray wrap-break-word">
           {title}
         </h3>
