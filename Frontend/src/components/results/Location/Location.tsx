@@ -27,7 +27,9 @@ export default function Location({ position, address, isAllowed, establishments 
         </div>
 
         <div className="w-full max-w-[350px] h-[250px] mx-auto">
-          <MapLocation position={position} />
+          <MapLocation
+            position={position}
+            scrollWheelZoom={false}/>
         </div>
 
         <button
@@ -70,7 +72,10 @@ export default function Location({ position, address, isAllowed, establishments 
 
             {/* Mapa ampliado */}
             <div className="flex-1 min-h-0 w-full overflow-hidden rounded-xl border border-primary-blue bg-white shadow-sm">
-              <MapLocation position={position} />
+              <MapLocation
+                position={position}
+                scrollWheelZoom={true}
+              />
             </div>
 
             <p className="text-xs text-secundary-gray text-center">
