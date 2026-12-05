@@ -60,7 +60,7 @@ export default function Establishments({ items }: Props) {
           <div className="grid grid-cols-2 md:grid-cols-1 gap-3 pt-3 border-t border-secundary-gray">
 
             {comuna && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-[400px]:flex-col max-[400px]:items-start">
                 <div className="p-2 rounded-lg bg-semantic-blue/10 text-semantic-blue shrink-0">
                   <MapPin size={18} />
                 </div>
@@ -72,7 +72,7 @@ export default function Establishments({ items }: Props) {
                     <span className="text-xl font-semibold text-primary-gray tabular-nums">
                       {formatNumber(comuna[2])}
                     </span>
-                    <span className="text-sm text-primary-gray-2">
+                    <span className="text-sm max-[350px]:text-xs text-primary-gray-2">
                       establecimientos
                     </span>
                   </div>
@@ -81,7 +81,7 @@ export default function Establishments({ items }: Props) {
             )}
 
             {totalCaba && (
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-3 max-[400px]:flex-col max-[400px]:items-start">
                 <div className="p-2 rounded-lg bg-semantic-blue/10 text-semantic-blue shrink-0">
                   <Building2 size={18} />
                 </div>
@@ -93,7 +93,7 @@ export default function Establishments({ items }: Props) {
                     <span className="text-xl font-semibold text-primary-gray tabular-nums">
                       {formatNumber(totalCaba[1])}
                     </span>
-                    <span className="text-sm text-primary-gray-2">
+                    <span className="text-sm max-[350px]:text-xs text-primary-gray-2">
                       establecimientos
                     </span>
                   </div>
