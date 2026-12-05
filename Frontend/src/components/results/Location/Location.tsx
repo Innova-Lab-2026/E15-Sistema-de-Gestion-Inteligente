@@ -1,4 +1,5 @@
 import MapLocation from "@/components/ui/MapLocation";
+import type { TerritorialInformation } from "@/utils/consult-type";
 import { type LatLngExpression } from "leaflet";
 import { useState } from "react";
 import ContextZone from "./ContextZone";
@@ -7,9 +8,10 @@ interface Props {
   position: LatLngExpression;
   address: string;
   isAllowed: boolean;
+  establishments: TerritorialInformation[];
 }
 
-export default function Location({ position, address, isAllowed }: Props) {
+export default function Location({ position, address, isAllowed, establishments }: Props) {
   const [showMap, setShowMap] = useState(false);
 
   return (
@@ -77,7 +79,10 @@ export default function Location({ position, address, isAllowed }: Props) {
           </div>
         </div>
       )}
-      <ContextZone isAllowed={isAllowed} />
+      <ContextZone
+        isAllowed={isAllowed}
+        establishments={establishments}
+      />
     </article>
   );
 }

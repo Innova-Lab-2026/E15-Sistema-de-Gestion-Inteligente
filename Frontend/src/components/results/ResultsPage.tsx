@@ -1,7 +1,7 @@
 import type { ConsultResponse } from "@/utils/consult-type";
 import type { LatLngExpression } from "leaflet";
 import Attention from "./Attention";
-import Location from "./Location";
+import Location from "./Location/Location";
 import Procedures from "./Procedures";
 import Requirements from "./Requirements";
 import Roadmap from "./Roadmap";
@@ -51,6 +51,7 @@ export default function ResultsPage({ consult }: { consult: ConsultResponse }) {
               position={position}
               address={consult.location.normalized_address}
               isAllowed={consult.zoning.rubro_allowed}
+              establishments={consult.territorial_information}
             />
           </div>
         </div>

@@ -1,8 +1,15 @@
-import Alert from "../ui/Alert";
+import type { TerritorialInformation } from "@/utils/consult-type";
+import Alert from "../../ui/Alert";
+import Establishments from "./Establishments";
 
-export default function ContextZone({ isAllowed }: { isAllowed: boolean }) {
+interface Props {
+  isAllowed: boolean;
+  establishments: TerritorialInformation[];
+}
+
+export default function ContextZone({ isAllowed, establishments }: Props) {
   return (
-    <div>
+    <div className="flex flex-col gap-4">
       {/* Contexto de la zona */}
       <h3 className="text-base font-semibold text-primary-gray">
         Contexto de la zona
@@ -34,6 +41,11 @@ export default function ContextZone({ isAllowed }: { isAllowed: boolean }) {
           message="La marquesina del local requiere aprobación (APH)."
           type="warning"
         />
+      </div>
+
+      {/* Establecimientos */}
+      <div className="border-t border-secundary-gray mt-4 pt-3">
+        <Establishments items={establishments} />
       </div>
     </div>
   );
