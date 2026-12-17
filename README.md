@@ -34,10 +34,10 @@ docker compose --profile full up -d --build
 
 Esto levanta dos contenedores:
 
-| Contenedor | Qué es | Puerto en tu máquina |
-|---|---|---|
-| `tecba-db` | PostgreSQL 16 + PostGIS | `5432` |
-| `tecba-api` | La API | `8000` |
+| Contenedor  | Qué es                  | Puerto en tu máquina |
+| ----------- | ----------------------- | -------------------- |
+| `tecba-db`  | PostgreSQL 16 + PostGIS | `5432`               |
+| `tecba-api` | La API                  | `8000`               |
 
 Al arrancar, la API aplica las migraciones y, con `APP_ENV=local` (el valor de `.env.example`), carga el catálogo inicial. No hay que correr nada más.
 
@@ -51,14 +51,14 @@ Al arrancar, la API aplica las migraciones y, con `APP_ENV=local` (el valor de `
 
 Todos los comandos se corren desde `Backend/`.
 
-| Para… | Comando |
-|---|---|
-| Levantar | `docker compose --profile full up -d` |
-| Ver los logs de la API | `docker compose --profile full logs -f api` |
-| Aplicar cambios de código (rebuild) | `docker compose --profile full up -d --build` |
-| Detener (conserva los datos) | `docker compose --profile full stop` |
-| Borrar contenedores (conserva los datos) | `docker compose --profile full down` |
-| Empezar de cero (**borra la base**) | `docker compose --profile full down -v` |
+| Para…                                    | Comando                                       |
+| ---------------------------------------- | --------------------------------------------- |
+| Levantar                                 | `docker compose --profile full up -d`         |
+| Ver los logs de la API                   | `docker compose --profile full logs -f api`   |
+| Aplicar cambios de código (rebuild)      | `docker compose --profile full up -d --build` |
+| Detener (conserva los datos)             | `docker compose --profile full stop`          |
+| Borrar contenedores (conserva los datos) | `docker compose --profile full down`          |
+| Empezar de cero (**borra la base**)      | `docker compose --profile full down -v`       |
 
 > El código se copia dentro de la imagen: después de cambiar algo en `Backend/app/` hay que volver a correr el comando con `--build`.
 
@@ -89,7 +89,7 @@ scripts/test.sh
 
 Usan una base aparte (`tecba_test`) que se recrea en cada corrida; nunca tocan la de desarrollo.
 
-> El script necesita `sh` y `docker run --network host`: funciona directo en Linux. En Docker Desktop (Windows / macOS) hay que activar *host networking* en la configuración de Docker; si no, alcanza con el resultado del CI en el PR.
+> El script necesita `sh` y `docker run --network host`: funciona directo en Linux. En Docker Desktop (Windows / macOS) hay que activar _host networking_ en la configuración de Docker; si no, alcanza con el resultado del CI en el PR.
 
 ### Más documentación
 
@@ -117,17 +117,57 @@ La API no lee esta carpeta automáticamente: una vez subido un dataset, el equip
 
 ## Frontend
 
-<!-- Sección a completar por el equipo Frontend. -->
+Aplicación web desarrollada con **React 19**, **TypeScript**, **Vite** y **Tailwind CSS v4**, junto con **React Router**, **Leaflet** (`react-leaflet`) para el mapa interactivo y **Lucide React** para iconografía.
 
-_A completar por el equipo Frontend._
+- **Despliegue en producción (Netlify):** <https://sistema-de-gestion-inteligente.netlify.app/>
 
 ### Requisitos
 
+- [Node.js](https://nodejs.org/) (v20+ recomendado) y `npm`.
+
 ### Cómo correrlo
+
+Desde la carpeta `Frontend/`:
+
+```bash
+cd Frontend
+npm install
+npm run dev
+```
+
+La aplicación queda disponible en <http://localhost:3000> (puerto configurado en [Frontend/vite.config.ts](Frontend/vite.config.ts)).
+
+### Scripts disponibles
+
+Todos los comandos se ejecutan desde `Frontend/`:
+
+| Para…                                             | Comando           |
+| ------------------------------------------------- | ----------------- |
+| Levantar servidor de desarrollo                   | `npm run dev`     |
+| Compilar para producción (`tsc -b && vite build`) | `npm run build`   |
+| Previsualizar el build de producción              | `npm run preview` |
+| Ejecutar el linter (`oxlint`)                     | `npm run lint`    |
+
+### Estructura principal (`Frontend/src/`)
+
+```text
+src/
+├── components/
+│   ├── home/      # Pantalla de inicio, carga, ejemplos y canales de atención
+│   ├── results/   # Resultados: resumen, roadmap, trámites, requisitos, mapa y fuentes
+│   └── ui/        # Componentes reutilizables (Navbar, Footer, Layout, MapLocation, Alert, etc.)
+├── hooks/         # Hooks personalizados
+├── utils/         # Constantes (URL_API), tipos de consulta y estilos de alertas
+├── App.tsx        # Definición de rutas
+└── main.tsx       # Punto de entrada
+```
 
 ### Conexión con la API
 
-La API corre en `http://localhost:8000` (ver [Backend con Docker](#backend-con-docker)).
+La URL base de la API se define en [Frontend/src/utils/constants.ts](Frontend/src/utils/constants.ts) (`URL_API`) y consume el endpoint `POST /api/v1/consultations`.
+
+- Por defecto apunta al backend desplegado (`https://orientacion-ciudadana-caba.onrender.com`).
+- Para trabajar contra el backend local (`http://localhost:8000`, ver [Backend con Docker](#backend-con-docker)), actualizá `URL_API` en `Frontend/src/utils/constants.ts`. El backend ya incluye `http://localhost:3000` en `CORS_ORIGINS` por defecto.
 
 ### Más documentación
 
