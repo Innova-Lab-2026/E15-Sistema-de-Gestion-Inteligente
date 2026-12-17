@@ -12,7 +12,8 @@ export default function Footer() {
             </h2>
 
             <p className="text-sm text-gray-200/80 leading-relaxed">
-              Una plataforma para facilitar el acceso a información y orientar a los ciudadanos en sus trámites y consultas.
+              Una plataforma para facilitar el acceso a información y orientar a
+              los ciudadanos en sus trámites y consultas.
             </p>
           </div>
 
@@ -24,15 +25,57 @@ export default function Footer() {
             </div>
 
             <ul className="grid grid-cols-2 lg:grid-cols-3 gap-x-5 gap-y-2 text-left text-xs text-gray-200/80">
-              <li>Víctor Pinto</li>
-              <li>Santiago Lutereau</li>
-              <li>Mauricio Chambi Cáceres</li>
-              <li>Christiam Salcedo</li>
-              <li>Ariadna Siares</li>
-              <li>Maria Alejandra Cholomoniuk</li>
-              <li>Aisha Hadassa Castañeda Eichenberger</li>
-              <li>Ruth Mane Petit Frere</li>
-              <li>Ivan Alberto Nicolas Collar Rithsen</li>
+              <li>
+                <a href="mailto:victorpintowake@gmail.com" target="_blank">
+                  Víctor Pinto
+                </a>
+              </li>
+              <li>
+                <a href="mailto:lutereau.s@gmail.com" target="_blank">
+                  Santiago Lutereau
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/mauriciochambi/"
+                  target="_blank"
+                >
+                  Mauricio Chambi Cáceres
+                </a>
+              </li>
+              <li>
+                <a href="mailto:salcedochristian04@gmail.com" target="_blank">
+                  Christian Salcedo
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ariadnacursos518@gmail.com" target="_blank">
+                  Ariadna Siares
+                </a>
+              </li>
+              <li>
+                <a href="mailto:aleniuk8@gmail.com" target="_blank">
+                  Maria Alejandra Cholomoniuk
+                </a>
+              </li>
+              <li>
+                <a
+                  href="https://www.linkedin.com/in/aisha-hadassa-casta%C3%B1eda-eichenberger-424a49335/"
+                  target="_blank"
+                >
+                  Aisha Hadassa Castañeda Eichenberger
+                </a>
+              </li>
+              <li>
+                <a href="mailto:ruthpetit97@gmail.com" target="_blank">
+                  Ruth Mane Petit Frere
+                </a>
+              </li>
+              <li>
+                <a href="mailto:iancvasques@gmail.com" target="_blank">
+                  Ivan Alberto Nicolas Collar Rithsen
+                </a>
+              </li>
             </ul>
           </div>
         </div>
